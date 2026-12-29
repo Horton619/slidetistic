@@ -219,9 +219,6 @@ tr.hl td { background: var(--accent-dim); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .note.pending::before { animation: none; } }
 
-/* compression pitch (blue = info; accent outline when switched on; green once done) */
-  border-radius: var(--radius); padding: 10px 12px; }
-
 /* tuning votes (David 2026-10-11) */
 .tuning-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; margin-bottom: 12px; border: 1px solid var(--accent);
   border-radius: 8px; font-size: 13px; }
