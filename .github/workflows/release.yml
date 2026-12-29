@@ -19,7 +19,7 @@ jobs:
   # macOS arm64: DMG (fresh installs) + ZIP (auto-update), Developer ID signed + notarized.
   # ---------------------------------------------------------------------------------------------
   release-mac:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
