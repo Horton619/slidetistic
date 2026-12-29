@@ -10,7 +10,7 @@ from .core import Status
 
 CSS = """
 :root{--bg:#070910;--surface:#0E1420;--surface-2:#141B2D;--border:#1E2840;--accent:#9B8CFF;--text:#DDE2F0;
---dim:#8A9BBF;--muted:#4A5878;--green:#34D399;--amber:#FFB547;--red:#FF5A5F;--blue:#5B9BFF}
+--dim:#8A9BBF;--muted:#7484A6;--green:#34D399;--amber:#FFB547;--red:#FF5A5F;--blue:#5B9BFF}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
 main{max-width:1240px;margin:0 auto;padding:28px 20px 80px}
 .eyebrow{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:600}
@@ -25,9 +25,11 @@ h1{margin:4px 0 2px;font-size:24px}h2{font-size:17px;margin:34px 0 12px;padding-
 .frame{position:relative;border:1px solid var(--border);border-radius:6px;background:#fff}
 .frame img{border-radius:5px}
 .frame img{display:block;width:100%}.cap{display:block;color:var(--dim);font-size:12px;margin:0 0 4px}
-.box{position:absolute;--k:var(--accent);outline:2px solid var(--k);outline-offset:3px;border-radius:2px;cursor:help}
+.box{position:absolute;--k:var(--accent);outline:4px solid rgba(7,9,16,.85);outline-offset:2px;border-radius:2px;cursor:help}
+.box::before{content:"";position:absolute;inset:-5px;border:2px solid var(--k);border-radius:4px;pointer-events:none}
 .box.font{--k:#9B8CFF}.box.placement{--k:#22D3EE}.box.layout{--k:#F472B6}.box.media{--k:#60A5FA}.box.content{--k:#E5E7EB}
-.box.yellow{outline-style:dashed}.box.red{outline-width:3px}.box.note{outline-style:dotted;opacity:.55}
+.box.yellow::before{border-style:dashed}.box.red{outline-width:5px}.box.red::before{inset:-6px;border-width:3px}
+.box.note{opacity:.55}.box.note::before{border-style:dotted}
 .box .tag{display:none;position:absolute;left:-3px;top:-21px;z-index:3;background:var(--k);color:#070910;font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;white-space:nowrap}
 .box.red .tag,.box:hover .tag{display:block}.box.red .tag::before{content:"✕ ";color:#7a0010}
 .box:hover{z-index:4}
