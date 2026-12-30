@@ -3,14 +3,14 @@
 :root {
   --bg: #070910; --surface: #0E1420; --surface-2: #141B2D; --border: #1E2840;
   --accent: #9B8CFF; --accent-ink: #120B33; --accent-dim: rgba(155, 140, 255, .12);
-  --text: #DDE2F0; --dim: #8A9BBF; --muted: #4A5878;
+  --text: #DDE2F0; --dim: #8A9BBF; --muted: #7484A6;
   --green: #34D399; --amber: #FFB547; --red: #FF5A5F; --blue: #5B9BFF;
   --k-font: #9B8CFF; --k-placement: #22D3EE; --k-layout: #F472B6; --k-media: #60A5FA; --k-content: #E5E7EB;
   --radius: 8px; --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 [data-skin="fun"] {
   --bg: #0D0D14; --surface: #12121E; --surface-2: #191926; --border: #25253A;
-  --text: #F0F0F8; --dim: #9494B8; --muted: #50506A;
+  --text: #F0F0F8; --dim: #9494B8; --muted: #8080A1;
   --font: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', cursive;
 }
 
@@ -113,10 +113,13 @@ kbd { font: 11px ui-monospace, Menlo, monospace; background: var(--surface-2); b
 .frame { position: relative; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
 .frame img { display: block; width: 100%; border-radius: 5px; }
 .frame .none { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: var(--muted); background: var(--surface-2); }
-.box { position: absolute; --k: var(--k-font); outline: 2px solid var(--k); outline-offset: 3px; border-radius: 2px; }
-.box.font { --k: var(--k-font); } .box.placement { --k: var(--k-placement); } .box.layout { --k: var(--k-layout); }
+/* The dark track under the coloured line keeps every kind visible on white, dark and photo slides. Mirrored in engine/report.py. */
+.box { position: absolute; --k: var(--k-font); outline: 4px solid rgba(7, 9, 16, .85); outline-offset: 2px; border-radius: 2px; }
+.box::before { content: ""; position: absolute; inset: -5px; border: 2px solid var(--k); border-radius: 4px; pointer-events: none; }
+.box.font { --k: var(--k-font); } .box.placement { --k: var(--k-placement); } .box.layout { --k: var(--k-layout); padding: 0; /* .layout is also the page grid */ }
 .box.media { --k: var(--k-media); } .box.content { --k: var(--k-content); }
-.box.yellow { outline-style: dashed; } .box.red { outline-width: 3px; } .box.note { outline-style: dotted; opacity: .55; }
+.box.yellow::before { border-style: dashed; } .box.red { outline-width: 5px; } .box.red::before { inset: -6px; border-width: 3px; }
+.box.note { opacity: .55; } .box.note::before { border-style: dotted; }
 .box .tag { display: none; position: absolute; left: -3px; top: -21px; background: var(--k); color: #070910; font-size: 10px;
             font-weight: 700; padding: 1px 5px; border-radius: 3px; white-space: nowrap; z-index: 3; }
 .box.red .tag, .box:hover .tag { display: block; } .box.red .tag::before { content: "✕ "; color: #7a0010; }
@@ -218,9 +221,6 @@ tr.hl td { background: var(--accent-dim); }
   border: 2px solid var(--accent); border-right-color: transparent; vertical-align: -1px; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .note.pending::before { animation: none; } }
-
-/* compression pitch (blue = info; accent outline when switched on; green once done) */
-  border-radius: var(--radius); padding: 10px 12px; }
 
 /* tuning votes (David 2026-10-11) */
 .tuning-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; margin-bottom: 12px; border: 1px solid var(--accent);
